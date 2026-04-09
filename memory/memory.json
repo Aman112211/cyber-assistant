@@ -1,0 +1,41 @@
+{
+  "approved_targets": [],
+  "history": [],
+  "artifacts": {
+    "ports": {},
+    "services": {},
+    "credentials": [],
+    "hashes": [],
+    "findings": []
+  },
+  "last_plan": [
+    {
+      "id": 1,
+      "description": "Run initial service and port reconnaissance",
+      "tool": "nmap",
+      "target": "10.10.10.10",
+      "rationale": "Build attack surface map before exploitation."
+    },
+    {
+      "id": 2,
+      "description": "Enumerate web content if HTTP service is found",
+      "tool": "gobuster",
+      "target": "http://10.10.10.10",
+      "rationale": "Hidden paths often contain CTF flags or admin panels."
+    },
+    {
+      "id": 3,
+      "description": "Enumerate DNS records for additional hosts",
+      "tool": "dig",
+      "target": "10.10.10.10",
+      "rationale": "DNS records reveal subdomains and related infrastructure."
+    },
+    {
+      "id": 4,
+      "description": "Analyze binaries/artifacts for credentials or exploit hints",
+      "tool": "strings",
+      "target": "challenge.bin",
+      "rationale": "Local artifact triage can expose tokens, secrets, or flags."
+    }
+  ]
+}
