@@ -98,6 +98,107 @@ ollama list
 python main.py --help
 ```
 
+## Install Cybersecurity Tools (Linux, macOS, Windows)
+
+Use the command sets below to install the external tools this project can run.
+
+### Linux (Ubuntu/Debian)
+
+```bash
+sudo apt update
+sudo apt install -y nmap wireshark tshark hashcat gobuster ffuf dnsutils binutils binwalk radare2
+```
+
+Burp Suite Community Edition is usually installed manually on Linux:
+
+1. Download from PortSwigger: https://portswigger.net/burp/communitydownload
+2. Run installer and ensure `burpsuite` is available in your PATH (or launch from installed location).
+
+### macOS (Homebrew)
+
+```bash
+brew update
+brew install nmap hashcat gobuster ffuf bind binutils binwalk radare2
+brew install --cask wireshark
+brew install --cask burp-suite
+```
+
+Notes:
+
+- `dig` and `nslookup` are available on macOS by default, but Homebrew `bind` ensures latest utilities.
+- `tshark` is included with Wireshark.
+
+### Windows (Recommended: WSL for full compatibility)
+
+Most CTF tooling is Linux-first. For best compatibility on Windows:
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+Then inside Ubuntu (WSL):
+
+```bash
+sudo apt update
+sudo apt install -y nmap wireshark tshark hashcat gobuster ffuf dnsutils binutils binwalk radare2
+```
+
+For native Windows apps (outside WSL), common installs are:
+
+```powershell
+winget install --id Nmap.Nmap -e
+winget install --id WiresharkFoundation.Wireshark -e
+winget install --id PortSwigger.BurpSuite.Community -e
+winget install --id Hashcat.Hashcat -e
+winget install --id GoLang.Go -e
+go install github.com/OJ/gobuster/v3@latest
+go install github.com/ffuf/ffuf/v2@latest
+```
+
+Additional Windows notes:
+
+- `nslookup` is built into Windows.
+- Add `%USERPROFILE%\\go\\bin` to PATH to run `gobuster` and `ffuf` after `go install`.
+- If `dig`, `binwalk`, `objdump`, `strings`, or `r2` are missing natively, use WSL for those tools.
+- If a `winget` package id changes, run `winget search <tool>` to find the current id.
+
+### Official Sources
+
+- Nmap: https://nmap.org/download.html
+- Wireshark / tshark: https://www.wireshark.org/download.html
+- Burp Suite Community: https://portswigger.net/burp/communitydownload
+- Hashcat: https://hashcat.net/hashcat/
+- Gobuster: https://github.com/OJ/gobuster
+- ffuf: https://github.com/ffuf/ffuf
+- BIND utilities (`dig`, `nslookup`): https://www.isc.org/bind/
+- Binwalk: https://github.com/ReFirmLabs/binwalk
+- GNU Binutils (`strings`, `objdump`): https://www.gnu.org/software/binutils/
+- radare2 (`r2`): https://github.com/radareorg/radare2
+
+### Verify Tool Installation
+
+After installing, verify availability:
+
+```bash
+nmap --version
+tshark --version
+hashcat --version
+gobuster version
+ffuf -V
+dig -v
+nslookup localhost
+strings --version
+binwalk --help
+objdump --version
+r2 -v
+```
+
+Burp Suite is GUI-first, so start it from application launcher or run:
+
+```bash
+burpsuite
+```
+
 ## Model Configuration
 
 Primary config file: [model_vars.py](model_vars.py)
